@@ -13,5 +13,15 @@ resource "azurerm_logic_app_integration_account_partner" "logic_app_integration_
       value     = business_identity.value.value
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
